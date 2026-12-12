@@ -10,7 +10,8 @@ import CreateBlog from "./pages/createBlog";
 import ProfileCompletion from "./pages/ProfileCompletion";
 import Profile from "./pages/Profile";
 import Followers from "./components/Followers";
-import { AuthProvider,useAuth } from "./utils/AuthContext";
+import { AuthProvider } from "./utils/AuthContext";
+import { useAuth } from "./utils/useAuth";
 import { useEffect } from "react";
 
 function AppWrapper() {
