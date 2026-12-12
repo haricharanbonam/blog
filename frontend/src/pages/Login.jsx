@@ -15,19 +15,6 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const loginRef = useRef(login);
-  useEffect(() => {
-    loginRef.current = login;
-  }, [login]);
-
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const code = urlParams.get("code");
-    const state = urlParams.get("state");
-
-    if (code && state === "login") {
-      handleGoogleCallback(code);
-    }
-  }, [handleGoogleCallback]);
 
   const handleGoogleCallback = useCallback(async (code) => {
     setLoading(true);
@@ -65,6 +52,20 @@ function Login() {
       setLoading(false);
     }
   }, [navigate]);
+
+  useEffect(() => {
+    loginRef.current = login;
+  }, [login]);
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get("code");
+    const state = urlParams.get("state");
+
+    if (code && state === "login") {
+      handleGoogleCallback(code);
+    }
+  }, [handleGoogleCallback]);
 
   // Add this function
   const handleGoogleLogin = () => {

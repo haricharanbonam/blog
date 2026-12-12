@@ -7,15 +7,6 @@ import { GOOGLE_CLIENT_ID } from "../constants/interests";
 const SignupForm = () => {
   const navigate = useNavigate();
   const GOOGLE_SIGNUP_REDIRECT = `${window.location.origin}/signup`;
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const code = urlParams.get("code");
-    const state = urlParams.get("state");
-
-    if (code && state === "signup") {
-      handleGoogleCallback(code);
-    }
-  }, [handleGoogleCallback]);
 
   const handleGoogleCallback = useCallback(async (code) => {
     try {
@@ -44,6 +35,16 @@ const SignupForm = () => {
       window.history.replaceState({}, document.title, "/signup");
     }
   }, [navigate, GOOGLE_SIGNUP_REDIRECT]);
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get("code");
+    const state = urlParams.get("state");
+
+    if (code && state === "signup") {
+      handleGoogleCallback(code);
+    }
+  }, [handleGoogleCallback]);
 
   const handleGoogleSignup = () => {
     window.location.href =
