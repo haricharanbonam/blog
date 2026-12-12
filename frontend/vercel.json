@@ -1,8 +1,8 @@
 {
   "rewrites": [
-      {
+    {
       "source": "/api/(.*)",
-      "destination": "https://blog-n2cx.onrender.com/$1"
+      "destination": "https://blog.haricharanbonam.tech/$1"
     },
     {
       "source": "/(.*)",
