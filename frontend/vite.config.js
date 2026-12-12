@@ -1,10 +1,10 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import typography from "@tailwindcss/typography";
+import { cwd } from "process";
 
 export default ({ mode }) => {
-  const env = loadEnv(mode, process.cwd());
+  const env = loadEnv(mode, cwd());
   console.log("is this even gonna work in verceel i doubt it ",env);
   return defineConfig({
     server: {

@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import API from "../utils/axios";
 
-import { useAuth } from "../utils/AuthContext";
-import React, { useState, useEffect } from "react"; // Add useEffect
+import { useAuth } from "../utils/useAuth";
+import React, { useState, useEffect, useRef, useCallback } from "react"; // Add useEffect
 import { GOOGLE_CLIENT_ID } from "../constants/interests"; // Add this import
 
 // Add this constant after imports
@@ -13,8 +13,12 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
+  const navigate = useNavigate();
+  const loginRef = useRef(login);
+  useEffect(() => {
+    loginRef.current = login;
+  }, [login]);
 
-  // Add this after your existing useState declarations
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get("code");
@@ -23,14 +27,13 @@ function Login() {
     if (code && state === "login") {
       handleGoogleCallback(code);
     }
-  }, []);
+  }, [handleGoogleCallback]);
 
-  // Add this function before handleLogin
-  const handleGoogleCallback = async (code) => {
+  const handleGoogleCallback = useCallback(async (code) => {
     setLoading(true);
     try {
       const res = await API.post(
-        "/user/google-login", // You'll need this backend endpoint
+        "/user/google-login",
         {
           code,
           redirectUri: GOOGLE_LOGIN_REDIRECT,
@@ -44,7 +47,7 @@ function Login() {
         const { accessToken, refreshToken, user } = res.data.data;
         console.log(accessToken, refreshToken);
 
-        login();
+        loginRef.current();
 
         if (user.isProfileCompleted) {
           navigate("/");
@@ -61,7 +64,7 @@ function Login() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
 
   // Add this function
   const handleGoogleLogin = () => {
@@ -76,7 +79,6 @@ function Login() {
 
 
 
-  const navigate = useNavigate();
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -90,7 +92,7 @@ function Login() {
       });
       console.log("Full Response:", res);
       if (res.status === 200) {
-        const { accessToken, refreshToken, user } = res.data.data;
+        const { accessToken, refreshToken } = res.data.data;
         console.log(accessToken, refreshToken);
 
         login();

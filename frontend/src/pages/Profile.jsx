@@ -100,7 +100,7 @@ const Profile = () => {
 
       setShowPopup(true);
       setPopupMessage("Avatar updated successfully!");
-    } catch (err) {
+    } catch {
       alert("Upload failed.");
       return;
     }

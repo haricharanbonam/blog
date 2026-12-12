@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "../utils/axios";
-import moment from "moment";
 import MarkdownRenderer from "../utils/MarkDownRenderer";
 import BlogHeader from "../components/BlogHeader";
 import BlogCoverImage from "../components/BlogCoverImage";

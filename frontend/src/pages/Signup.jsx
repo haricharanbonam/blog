@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../utils/axios";
 import { GOOGLE_CLIENT_ID } from "../constants/interests";
@@ -15,9 +15,9 @@ const SignupForm = () => {
     if (code && state === "signup") {
       handleGoogleCallback(code);
     }
-  }, []);
+  }, [handleGoogleCallback]);
 
-  const handleGoogleCallback = async (code) => {
+  const handleGoogleCallback = useCallback(async (code) => {
     try {
       const res = await API.post(
         "/user/google-register",
@@ -43,7 +43,7 @@ const SignupForm = () => {
       }
       window.history.replaceState({}, document.title, "/signup");
     }
-  };
+  }, [navigate, GOOGLE_SIGNUP_REDIRECT]);
 
   const handleGoogleSignup = () => {
     window.location.href =
@@ -69,13 +69,6 @@ const SignupForm = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-  };
-
-  const handleGoogleLogin = () => {
-    window.location.href =
-      `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}` +
-      `&redirect_uri=${encodeURIComponent(GOOGLE_LOGIN_REDIRECT)}` +
-      `&response_type=code&scope=openid%20email%20profile`;
   };
 
   const handleSubmit = async (e) => {
