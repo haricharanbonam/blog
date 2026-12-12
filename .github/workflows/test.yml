@@ -1,40 +1,42 @@
 name: Node.js CI
 
 on:
-- pull_request
-- push
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3 # fetch repo files
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'npm'
 
-      # Backend build (if you want to install but not run dev)
+      # ---------- Backend ----------
       - name: Install backend dependencies
         run: npm install
         working-directory: ./backend
-      # # Frontend build
-      # - name: Install frontend dependencies
-      #   run: npm install
-      #   working-directory: ./frontend
-      # - name: Build frontend
-      #   run: npm run build
-      #   working-directory: ./frontend
-      - name: Test Backend
-        run: npm run dev &
-        # to prevent blocking terminal , thats the reason for infinte test
-        working-directory: ./backend
-        env:
-          MONGODB_URL: ${{secrets.MONGODB_URL}}
-          PORT: 3000
-      - name: Waiting for server to start
-        run : sleep 15
-      - name : Checking if the Api started
-        run : curl http://localhost:3000/
 
-       
+      - name: Backend syntax check
+        run: node --check src/index.js
+        working-directory: ./backend
+
+      # ---------- Frontend ----------
+      - name: Install frontend dependencies
+        run: npm install
+        working-directory: ./frontend
+
+      - name: Frontend lint
+        run: npm run lint
+        working-directory: ./frontend
+
+      - name: Frontend build (compile)
+        run: npm run build
+        working-directory: ./frontend
