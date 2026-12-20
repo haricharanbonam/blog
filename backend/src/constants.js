@@ -7,13 +7,14 @@ export const DB_NAME = "haricharan";
 //   path: "/",
 // };
 
-const isLocal = process.env.NODE_ENV === "local";
+const isLocal = process.env.NODE_ENV !== "production";
 
 export const options = {
   httpOnly: true,
-  secure: !isLocal,
+  secure: true,
   sameSite: isLocal ? "lax" : "none",
   path: "/",
+  partitioned: true,
 };
 
 
