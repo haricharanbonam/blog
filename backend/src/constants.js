@@ -12,7 +12,7 @@ const isLocal = process.env.NODE_ENV !== "production";
 export const options = {
   httpOnly: true,
   secure: true,
-  sameSite: isLocal ? "lax" : "none",
+  sameSite: "none",
   path: "/",
   partitioned: true,
 };
